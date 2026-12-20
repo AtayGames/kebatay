@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import '../game/configuration/assets.dart';
 import '../game/keb_atay_game.dart';
 import '../game/models/game_state.dart';
+import 'image_button.dart';
+import 'pixel_digits.dart';
+import 'pixel_text.dart';
 
 class GameHud extends StatefulWidget {
   final KebAtayGame game;
@@ -56,15 +59,12 @@ class _GameHudState extends State<GameHud> {
                             ),
                       ),
                       const SizedBox(width: 6),
-                      Text(
+                      PixelDigits(
                         _fmtTime(s.timeLeft),
-                        style: TextStyle(
-                          color: s.timeLeft <= 10
-                              ? const Color(0xFFD9534F)
-                              : const Color(0xFFF6E7C8),
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
-                        ),
+                        height: 22,
+                        fallbackColor: s.timeLeft <= 10
+                            ? const Color(0xFFD9534F)
+                            : const Color(0xFFF6E7C8),
                       ),
                     ],
                   ),
@@ -85,21 +85,14 @@ class _GameHudState extends State<GameHud> {
                             ),
                       ),
                       const SizedBox(width: 6),
-                      Text(
-                        '${s.score}',
-                        style: const TextStyle(
-                          color: Color(0xFFF6E7C8),
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
+                      PixelDigits('${s.score}', height: 22),
                     ],
                   ),
                 ),
                 const SizedBox(width: 10),
                 _panel(
-                  child: Text(
-                    'Glasses: ${s.completedCount}/5',
+                  child: PixelText(
+                    'Glasses: ${s.completedCount} of 5',
                     style: const TextStyle(
                       color: Color(0xFFF6E7C8),
                       fontSize: 16,
@@ -108,16 +101,28 @@ class _GameHudState extends State<GameHud> {
                 ),
                 const Spacer(),
                 if (s.phase == PlayPhase.ready)
-                  _actionBtn('START', () => widget.game.startRound())
+                  ImageButton(
+                    asset: 'assets/images/${Assets.startButton}',
+                    semanticLabel: 'Start',
+                    height: 52,
+                    width: 104,
+                    onTap: () => widget.game.startRound(),
+                  )
                 else if (s.phase == PlayPhase.playing)
                   _actionBtn('PAUSE', () => widget.game.pauseGame())
                 else if (s.phase == PlayPhase.paused)
                   _actionBtn('RESUME', () => widget.game.resumeGame()),
                 const SizedBox(width: 8),
-                _iconBtn(Icons.home, () {
-                  widget.game.backToMenu();
-                  Navigator.of(context).popUntil((r) => r.isFirst);
-                }),
+                ImageButton(
+                  asset: 'assets/images/${Assets.homeButton}',
+                  semanticLabel: 'Home',
+                  height: 44,
+                  width: 44,
+                  onTap: () {
+                    widget.game.backToMenu();
+                    Navigator.of(context).popUntil((r) => r.isFirst);
+                  },
+                ),
               ],
             ),
           ),
@@ -128,8 +133,8 @@ class _GameHudState extends State<GameHud> {
               right: 0,
               child: Center(
                 child: _panel(
-                  child: const Text(
-                    'Drag teapot to move  •  Hold & drag to pour tea',
+                  child: const PixelText(
+                    'Drag teapot to move. Hold and drag to pour tea.',
                     style: TextStyle(color: Color(0xFFF6E7C8), fontSize: 16),
                   ),
                 ),
@@ -142,7 +147,7 @@ class _GameHudState extends State<GameHud> {
               right: 0,
               child: Center(
                 child: _panel(
-                  child: Text(
+                  child: PixelText(
                     _hintFor(s),
                     style: const TextStyle(
                       color: Color(0xFFE6C36A),
@@ -184,35 +189,24 @@ class _GameHudState extends State<GameHud> {
   Widget _actionBtn(String label, VoidCallback onTap) {
     return GestureDetector(
       onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-        decoration: BoxDecoration(
-          color: const Color(0xFF1E6B5A),
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: const Color(0xFFE6C36A), width: 2),
+      child: SizedBox(
+        height: 52,
+        width: 104,
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            Image.asset(
+              'assets/images/${Assets.blankButton}',
+              width: 104,
+              height: 52,
+              fit: BoxFit.fill,
+            ),
+            PixelText(
+              label,
+              style: const TextStyle(color: Color(0xFFF6E7C8), fontSize: 14),
+            ),
+          ],
         ),
-        child: Text(
-          label,
-          style: const TextStyle(
-            color: Color(0xFFF6E7C8),
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _iconBtn(IconData icon, VoidCallback onTap) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.all(8),
-        decoration: BoxDecoration(
-          color: const Color(0xAA2A1B12),
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: const Color(0xFF8B6A3E)),
-        ),
-        child: Icon(icon, color: const Color(0xFFF6E7C8)),
       ),
     );
   }

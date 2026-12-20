@@ -29,7 +29,8 @@ class KebAtayApp extends StatelessWidget {
           brightness: Brightness.dark,
         ),
         scaffoldBackgroundColor: const Color(0xFF1E3B31),
-        fontFamily: 'monospace',
+        fontFamily: 'PixelgoldBevel',
+        fontFamilyFallback: const ['monospace'],
       ),
       home: const SplashScreen(),
     );
@@ -89,25 +90,10 @@ class _SplashScreenState extends State<SplashScreen>
       body: Center(
         child: FadeTransition(
           opacity: _fade,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              SvgPicture.asset(
-                'assets/images/ui/atay_games_logo.svg',
-                width: 220,
-                height: 220,
-              ),
-              const SizedBox(height: 24),
-              const Text(
-                'AtayGames',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 28,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 2,
-                ),
-              ),
-            ],
+          child: SvgPicture.asset(
+            'assets/images/ui/atay_games_logo.svg',
+            width: 260,
+            height: 260,
           ),
         ),
       ),

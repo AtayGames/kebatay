@@ -13,17 +13,6 @@ class GameBackgroundComponent extends PositionComponent {
     if (sprite != null) {
       add(SpriteComponent(sprite: sprite, size: size, priority: -10));
     }
-    final zellige = AssetLoader.sprite(Assets.zellige);
-    if (zellige != null) {
-      add(
-        SpriteComponent(
-          sprite: zellige,
-          size: size,
-          priority: -9,
-          paint: Paint()..color = const Color(0x22FFFFFF),
-        ),
-      );
-    }
   }
 
   @override

@@ -4,6 +4,7 @@ import '../configuration/game_config.dart';
 import '../configuration/assets.dart';
 import '../models/glass_state.dart';
 import '../../services/asset_loader.dart';
+import '../../ui/pixel_text.dart';
 
 class TeaGlassComponent extends PositionComponent {
   final GlassState state;
@@ -167,7 +168,9 @@ class TeaGlassComponent extends PositionComponent {
         text: t,
         style: const TextStyle(
           color: Colors.white,
-          fontSize: 10,
+          fontFamily: PixelText.fontFamily,
+          fontFamilyFallback: [PixelText.fallbackFamily],
+          fontSize: 13,
           fontWeight: FontWeight.bold,
         ),
       ),

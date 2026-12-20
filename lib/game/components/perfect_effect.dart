@@ -1,6 +1,7 @@
 import 'package:flame/components.dart';
 import 'package:flutter/material.dart';
 import '../../services/asset_loader.dart';
+import '../../ui/pixel_text.dart';
 import '../configuration/assets.dart';
 
 class PerfectEffectComponent extends PositionComponent {
@@ -50,7 +51,9 @@ class PerfectEffectComponent extends PositionComponent {
           text: 'Perfect!',
           style: TextStyle(
             color: Color.fromRGBO(246, 231, 200, a),
-            fontSize: 28,
+            fontFamily: PixelText.fontFamily,
+            fontFamilyFallback: const [PixelText.fallbackFamily],
+            fontSize: 38,
             fontWeight: FontWeight.bold,
           ),
         ),

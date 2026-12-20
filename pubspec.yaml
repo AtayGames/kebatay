@@ -2,7 +2,7 @@
 description: "Moroccan mint-tea pouring arcade game."
 publish_to: 'none'
 
-version: 0.0.1+1
+version: 0.0.2+2
 
 environment:
   sdk: ^3.10.4
@@ -45,8 +45,15 @@ flutter:
     - assets/images/backgrounds/
     - assets/images/effects/
     - assets/images/ui/
+    - assets/images/ui/digits/
+    - assets/images/ui/frame/
     - assets/audio/music/
     - assets/audio/sfx/
+
+  fonts:
+    - family: PixelgoldBevel
+      fonts:
+        - asset: assets/fonts/PixelgoldBevel-Regular.ttf
 
   # To add assets to your application, add an assets section, like this:
   # assets:

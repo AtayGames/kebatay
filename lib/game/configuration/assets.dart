@@ -16,7 +16,22 @@ class Assets {
   static const zellige = 'backgrounds/zellige_pattern.png';
   static const logo = 'ui/kebatay_logo.png';
   static const playButton = 'ui/play_button.png';
+  static const homeButton = 'ui/home_button.png';
+  static const howToPlayButton = 'ui/how_to_play_button.png';
+  static const settingsButton = 'ui/settings_button.png';
+  static const startButton = 'ui/start_button.png';
+  static const scoreBadge = 'ui/score_badge.png';
+  static const blankButton = 'ui/blank_button.png';
+  static const toggleOn = 'ui/toggle_on.png';
+  static const toggleOff = 'ui/toggle_off.png';
+  static const panelSettings = 'ui/settings_panel.png';
+  static const panelSettingsOverlay = 'ui/settings_overlay_panel.png';
+  static const panelHowToPlay = 'ui/how_to_play_panel.png';
+  static const panelHowToPlayOverlay = 'ui/how_to_play_overlay_panel.png';
+  static const frameDir = 'ui/frame/';
   static const settingsIcon = 'ui/settings_icon.png';
+
+  static String digit(String d) => 'ui/digits/$d.png';
   static const timerIcon = 'ui/timer_icon.png';
   static const scoreIcon = 'ui/score_icon.png';
   static const splashParticles = 'effects/splash_particles.png';
